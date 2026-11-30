@@ -39,13 +39,18 @@ class Detect {
 
 		if($supported) {
 			$support = is_array($supported) ? $supported : $supported();
+			$support_short = [];
+			foreach($support as $locale) {
+				$language = explode('_', $locale, 2)[0];
+				$support_short[$language] ??= $locale;
+			}
 			foreach($preferences as $preference) {
 				if(in_array($preference['locale'],$support,true)) {
 					$return = $preference['locale'];
 					break;
 				}
-				if($match = current(array_filter($support, fn($input) => explode('_', $input)[0] === $preference['locale'])) ?: false) {
-					$return = $match;
+				if(isset($support_short[$preference['locale']])) {
+					$return = $support_short[$preference['locale']];
 					break;
 				}
 			}
